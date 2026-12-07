@@ -1,0 +1,34 @@
+<html>
+    <head>
+        <title>Last Resort Hotels</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    </head>
+    <body>
+        <div class="sidebar">
+            <div class="hotel-brand">
+                <a href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/last_resort_logo.png') }}" alt="Last Resort Hotel Logo" class="hotel-logo">
+            </a>
+                
+            </div>
+            
+            <div class="sidebar-label">STAFF PORTAL</div>
+            <a href="{{ url_for('reservations') }}"
+            class="{{ 'active' if request.endpoint == 'reservations' else '' }}">
+                Reservations
+            </a>
+            <a href="{{ url_for('room_management') }}"
+            class="{{ 'active' if request.endpoint == 'room_management' else '' }}">
+                Room Management
+            </a>
+            <a href="{{ url_for('customer') }}"
+            class="{{ 'active' if request.endpoint == 'customer' else '' }}">
+                Customer Information
+            </a>
+            <a href="{{ url_for('home') }}" class="back-home">
+                ← Back to Home
+            </a>
+        </div>
+        <main>{% block container %}{% endblock %}</main>
+    </body>
+</html>

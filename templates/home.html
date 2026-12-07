@@ -1,0 +1,18 @@
+<html>
+    <head>
+        <title>Last Resort Hotels</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+    </head>
+    <body>
+        <div id='home'>
+            <img src="{{ url_for('static', filename='images/last_resort_logo.png') }}" alt="Last Resort Hotel Logo" class="hotel-logo">
+            <h1>WELCOME TO THE LAST RESORT HOTELS STAFF PORTAL</h1>
+            <p style="margin: 0">Choose your role below to access your designated portal.</p>
+            <div id='home-buttons'>
+                <a class="home-select" href="{{ url_for('hotel_staff') }}">Hotel Staff Portal</a>
+                <a class="home-select" href="{{ url_for('management') }}">Management Portal</a>
+            </div>
+        </div>
+    </body>
+</html>

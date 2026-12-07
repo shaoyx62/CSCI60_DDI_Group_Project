@@ -1,0 +1,105 @@
+{% extends 'staff_base.html' %}
+
+{% block container %}
+
+<style>
+    table {
+        width: 80%;
+        border-collapse: collapse;
+        margin-bottom: 40px;
+
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #a3b18a;
+    }
+
+    tbody tr:nth-child(odd) {
+        background-color: #f2f2f2;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: white;
+</style>
+
+<main>
+
+    <div class="res-title">
+        <h1>SLEEPING RESERVATIONS</h1>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sleeping Reservation ID</th>
+                <th>Customer ID</th>
+                <th>Hotel ID</th>
+                <th>Expected Check in Date</th>
+                <th>Expected Check out Date</th>
+                <th>Number of Guests</th>
+                <th>Booking Date</th>
+                <th>Reservation Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sleeping_res in sleeping_reservation %}
+            <tr>
+                <td>{{ sleeping_res.sleepingReservationId }}</td>
+                <td>{{ sleeping_res.customerId }}</td>
+                <td>{{ sleeping_res.hotelId }}</td>
+                <td>{{ sleeping_res.expectedCheckIn }}</td>
+                <td>{{ sleeping_res.expectedCheckOut }}</td>
+                <td>{{ sleeping_res.numGuests }}</td>
+                <td>{{ sleeping_res.bookingDate }}</td>
+                <td>{{ sleeping_res.reservationStatus }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="res-title">
+        <h1>EVENT RESERVATIONS</h1>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Event Reservation ID</th>
+                <th>Customer ID</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Estimated Number of Guests</th>
+                <th>Minimum Number of Seats</th>
+                <th>Room Quantity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for event_res in event_reservation %}
+            <tr>
+                <td>{{ event_res.eventReservationId }}</td>
+                <td>{{ event_res.customerId }}</td>
+                <td>{{ event_res.date }}</td>
+                <td>{{ event_res.startTime }}</td>
+                <td>{{ event_res.endTime }}</td>
+                <td>{{ event_res.estimatedGuests }}</td>
+                <td>{{ event_res.minSeating }}</td>
+                <td>{{ event_res.roomQuantity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+
+</main>
+
+{% endblock %}

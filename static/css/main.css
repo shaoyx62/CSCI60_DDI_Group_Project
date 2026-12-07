@@ -1,0 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Color Palette */
+    --primary: #344E41;
+    --secondary: #3A5A40;
+    --fern: #588157;
+    --sage: #A3B18A;
+    --stone: #DAD7CD;
+    --gold: #C4A45E;
+
+    --background: #F7F7F3;
+    --white: #FFFFFF;
+    --text: #28352D;
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--background);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+}
+
+main {
+    width: 85%;
+    position: absolute;
+    right: 0;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 600;
+}
+
+label {
+    font-family: var(--font-body);
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+button, input, select, textarea {
+    font-family: var(--font-body);
+}
+
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    width: 25%;
+    min-height: 100vh;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background-color: var(--primary);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 8px;
+}
+
+.hotel-brand {
+    text-align: center;
+    padding: 25px 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--sage);
+}
+
+.hotel-brand h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.hotel-brand p {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+.hotel-brand span {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--sage);
+    padding: 10px 12px;
+}
+
+/* Navigation Links */
+.sidebar a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 12px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.sidebar a:hover {
+    background-color: var(--secondary);
+}
+
+.sidebar a.active {
+    background-color: var(--sage);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.sidebar .back-home {
+    margin-top: auto;
+    border-top: 1px solid var(--sage);
+    border-radius: 0;
+    color: var(--stone);
+}
+
+body > main {
+    flex: 1;
+}
+
+
+/* Isabelle */
+.room-management {
+    padding: 30px;
+}
+
+.room-management h1 {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.room-management h2 {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.room-management form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: var(--stone);
+    border-radius: 6px;
+}
+
+.room-management select,
+.room-management input,
+.room-management button {
+    padding: 10px 15px;
+    border: 1px solid var(--sage);
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: var(--font-body);
+}
+
+.room-management button {
+    background-color: var(--secondary);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.room-management button:hover {
+    background-color: var(--primary);
+}
+
+.room-management table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+}
+
+.room-management th,
+.room-management td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--stone);
+}
+
+.room-management th {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.room-management tr:nth-child(even) {
+    background-color: var(--background);
+}
+
+.room-management .available {
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.hotel-logo {
+    width: 150px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.res-title {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.card {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+/* additional styling divs */
+#event-time{
+    background-color: #588157;
+    color: #F7F7F3;
+    padding: 5%;
+}
+
+#home{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+
+}
+
+#home-buttons{
+    display: flex;
+}
+
+.home-select{
+    margin: 50px;
+    padding: 20px;
+    background-color: #3A5A40;
+    color: #F7F7F3;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.management form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: var(--stone);
+    border-radius: 6px;
+}
+
+.management select,
+.management input,
+.management button {
+    padding: 10px 15px;
+    border: 1px solid var(--sage);
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: var(--font-body);
+}
+
+
+
+/* Customer Information Page */
+
+.customer-main {
+    margin-left: 25%;
+    padding: 36px 48px;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+}
+
+.customer-main h1 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    font-size: 40pt;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+/* All Customers */
+
+.customer-section h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.view-record {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    background-color: var(--secondary);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.view-record:hover {
+    background-color: var(--primary);
+}
+
+/* Search Bar (SelectCustomer) */
+
+.select-customer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 22px;
+    background-color: var(--stone);
+    border-radius: 6px;
+}
+
+.select-customer-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.select-customer-input input {
+    background-color: var(--white);
+    color: var(--text);
+    border: 1px solid var(--sage);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+    width: 170px;
+}
+
+.search-btn {
+    background-color: var(--secondary);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.search-btn:hover {
+    background-color: var(--primary);
+}
+
+/* Multiple Results */
+
+.results-count {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--secondary);
+    margin-bottom: 18px;
+}
+
+.customer-result {
+    border-bottom: 2px solid var(--sage);
+    padding-bottom: 16px;
+    margin-bottom: 36px;
+}
+
+.customer-result:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* Customer Section */
+
+.customer-section {
+    background-color: var(--white);
+    border-left: 6px solid var(--primary);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin-bottom: 24px;
+}
+
+.customer-section h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-heading);
+    color: var(--primary);
+    font-size: 20pt;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sage);
+}
+
+#CustomerProfile {
+    min-height: 190px;
+}
+
+#CustomerRecord {
+    min-height: 250px;
+}
+
+.customer-details p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 14px 0;
+}
+
+.customer-label {
+    font-weight: 600;
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+/* Customer Messages */
+
+.customer-messages {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.messages-list {
+    margin-top: 10px;
+    padding-left: 24px;
+}
+
+.messages-list li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.messages-list li strong {
+    color: var(--secondary);
+}

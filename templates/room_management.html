@@ -1,0 +1,68 @@
+
+{% extends 'staff_base.html' %}
+
+{% block container %}
+<main>
+    <!-- WRITE YOUR CODE HERE -->
+
+    <div class="room-management">
+        <h1>ROOM MANAGEMENT</h1>
+
+        <form method="GET">
+            <label for="building">Building:</label>
+
+            <select name="building" id="building">
+                {% for b in buildings %}
+                <option value="{{ b.buildingId }}"
+                    {% if b.buildingId == selected_building %}selected{% endif %}>
+                    {{ b.buildingName }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label for="datetime">Date & Time:</label>
+
+            <input type="datetime-local"
+                   name="datetime"
+                   id="datetime"
+                   value="{{ selected_datetime }}">
+
+            <button type="submit">Find Available Rooms</button>
+        </form>
+
+        <h2>Available Rooms ({{ rooms|length }})</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Room ID</th>
+                    <th>Room Number</th>
+                    <th>Room Type</th>
+                    <th>Wing</th>
+                    <th>Available Until</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td>{{ room.roomId }}</td>
+                    <td>{{ room.roomNumber }}</td>
+                    <td>{{ room.roomType }}</td>
+                    <td>{{ room.wingName }}</td>
+                    <td>{{ room.availableUntil or 'No upcoming block' }}</td>
+                    <td class="available">Available</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">No available rooms found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</main>
+{% endblock %}
+

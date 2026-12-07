@@ -1,0 +1,150 @@
+{% extends 'staff_base.html' %}
+
+{% block container %}
+<main class="customer-main">
+   
+    <h1>CUSTOMER INFORMATION</h1>
+
+    <div id="SelectCustomer">
+        <form action="{{ url_for('customer') }}" method="GET" class="select-customer">
+           
+            <div class="select-customer-input">
+                <label for="customer_id">ID</label>
+                <input type="text" id="customer_id" name="customer_id" value="{{ request.args.get('customer_id', '') }}">
+            </div>
+
+            <div class="select-customer-input">
+                <label for="customer_name">NAME</label>
+                <input type="text" id="customer_name" name="customer_name" value="{{ request.args.get('customer_name', '') }}">
+            </div>
+
+            <button type="submit" class="search-btn">Search</button>
+       
+        </form>
+    </div>
+
+    {% if customers %}
+        {% if customers | length > 1 %}
+            <p class="results-count">Showing {{ customers | length }} matching customers</p>
+        {% endif %}
+
+        {% for item in customers %}
+        <div class="customer-result">
+            <section class="customer-section">
+                <h2>CUSTOMER PROFILE</h2>
+                
+                <div class="customer-details">
+                    <h2>
+                        {{ item.customer.firstName }} {{ item.customer.lastName }} ({{ item.customer.customerType }}) — ID #{{ item.customer.customerId }}
+                    </h2>
+                    <p>
+                        <span class="customer-label">Phone Number:</span>
+                        {{ item.customer.phoneNumber }}
+                    </p>
+                    <p>
+                        <span class="customer-label">Address:</span>
+                        {{ item.customer.billingAddress if item.customer.billingAddress else 'N/A' }}
+                    </p>
+                    <p>
+                        <span class="customer-label">Organization:</span>
+                        {{ item.customer.organizationName if item.customer.organizationName else 'None' }}
+                    </p>
+                </div>
+           
+            </section>
+
+            <section class="customer-section">
+                <h2>CUSTOMER RECORD</h2>
+                <div class="customer-details">
+
+                    <p>
+                        <span class="customer-label">Multiple Stays:</span>
+                        {% if item.stay_count > 1 %}
+                            Yes ({{ item.stay_count }} stays)
+                        {% elif item.stay_count == 1 %}
+                            No (1 stay)
+                        {% else %}
+                            No (0 stays)
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <span class="customer-label">Last Access:</span>
+                        {% if item.customer.whereaboutConfidential %}
+                            <em>Whereabouts Confidential</em>
+                            {% if item.last_scan %}
+                                (Last Scan: Room {{ item.last_scan.roomNumber }}, {{ item.last_scan.buildingName }} — {{ item.last_scan.date }} at {{ item.last_scan.time }})
+                            {% endif %}
+                        {% elif item.last_scan %}
+                            Room {{ item.last_scan.roomNumber }} (ID: {{ item.last_scan.roomId }}), {{ item.last_scan.buildingName }} — {{ item.last_scan.date }} at {{ item.last_scan.time }}
+                        {% else %}
+                            No room scan recorded
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <span class="customer-label">Card:</span>
+                        {% if item.card %}
+                            PIN {{ item.card | map(attribute='PIN') | join(', ') }}
+                        {% else %}
+                            No card assigned
+                        {% endif %}
+                    </p>
+
+                    <div class="customer-messages">
+                        <span class="customer-label">Messages:</span>
+                        {% if item.messages %}
+                            <ul class="messages-list">
+                                {% for msg in item.messages %}
+                                <li>
+                                    <strong>[{{ msg.messageType }}]</strong> ({{ msg.date }} {{ msg.time }}): {{ msg.message }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <span>No messages found</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+        </div>
+        {% endfor %}
+
+    {% elif request.args.get('customer_id') or request.args.get('customer_name') %}
+        <section class="customer-section">
+            <p>No customer found matching your search.</p>
+        </section>
+   
+    {% else %}
+        <p class="results-count">All Customers ({{ all_customers | length }})</p>
+
+        {% for cust in all_customers %}
+        <section class="customer-section">
+            <h2>
+                <span>
+                    <span class="customer-label">Name:</span>
+                    {{ cust.firstName }} {{ cust.lastName }} ({{ cust.customerType }}) — ID #{{ cust.customerId }}
+                </span>
+                <a href="{{ url_for('customer', customer_id=cust.customerId) }}" class="view-record">View Record</a>
+            </h2>
+            <div class="customer-details">
+                <p>
+                    <span class="customer-label">Phone Number:</span>
+                    {{ cust.phoneNumber }}
+                </p>
+                <p>
+                    <span class="customer-label">Address:</span>
+                    {{ cust.billingAddress if cust.billingAddress else 'N/A' }}
+                </p>
+                <p>
+                    <span class="customer-label">Organization:</span>
+                    {{ cust.organizationName if cust.organizationName else 'None' }}
+                </p>
+            </div>
+        </section>
+        {% endfor %}
+    
+    {% endif %}
+
+</main>
+{% endblock %}
